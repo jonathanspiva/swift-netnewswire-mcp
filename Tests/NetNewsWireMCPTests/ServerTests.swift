@@ -12,11 +12,16 @@ import MCP
 /// Connects a client to a fresh server, runs `body`, then tears both down.
 private func withConnectedClient(
     database: Result<NNWDatabase, any Error>,
-    _ body: (Client, Initialize.Result) async throws -> Void
+    mode: Client.ProtocolMode = .automatic,
+    _ body: (Client, Client.ConnectionInfo) async throws -> Void
 ) async throws {
     let server = await makeServer(database: database)
-    let client = Client(name: "netnewswire-tests", version: "1.0.0")
-    let (clientTransport, serverTransport) = await InMemoryTransport.createConnectedPair()
+    let client = Client(
+        name: "netnewswire-tests",
+        version: "1.0.0",
+        configuration: Client.Configuration(protocolMode: mode)
+    )
+    let (clientTransport, serverTransport) = InMemoryTransport.makePair()
     try await server.start(transport: serverTransport)
     let initResult = try await client.connect(transport: clientTransport)
     do {
@@ -33,26 +38,42 @@ private func withConnectedClient(
 /// Calls a tool and returns the full result (the SDK's convenience overload
 /// drops `structuredContent`).
 private func call(_ client: Client, _ name: String, _ arguments: [String: Value]? = nil) async throws -> CallTool.Result {
-    try await client.send(CallTool.request(.init(name: name, arguments: arguments))).value
+    try await client.callTool(name: name, arguments: arguments)
 }
 
 private func text(of result: CallTool.Result) -> String? {
-    if case .text(let text, _, _)? = result.content.first { return text }
-    return nil
+    result.content.first?.textValue
 }
 
-@Suite struct `Initialize handshake` {
-    @Test func `advertises server info, instructions, and latest protocol`() async throws {
+@Suite struct `Protocol negotiation` {
+    private func checkInfo(_ info: Client.ConnectionInfo) throws {
+        #expect(info.capabilities.tools != nil)
+        let instructions = try #require(info.instructions)
+        #expect(instructions.contains("read-only"))
+        #expect(instructions.contains("list_feeds"))
+    }
+
+    @Test func `serves 2026-07-28 without a handshake by default`() async throws {
         try await withFixture { _, db in
-            try await withConnectedClient(database: .success(db)) { _, initResult in
-                #expect(initResult.protocolVersion == Version.latest)
-                #expect(initResult.serverInfo.name == "netnewswire-mcp")
-                #expect(initResult.serverInfo.title == "NetNewsWire")
-                #expect(initResult.serverInfo.version == serverVersion)
-                #expect(initResult.capabilities.tools?.listChanged == false)
-                let instructions = try #require(initResult.instructions)
-                #expect(instructions.contains("read-only"))
-                #expect(instructions.contains("list_feeds"))
+            try await withConnectedClient(database: .success(db)) { _, info in
+                #expect(info.isStateless)
+                #expect(info.protocolVersion == Version.stateless[0])
+                #expect(info.serverInfo?.name == "netnewswire-mcp")
+                #expect(info.serverInfo?.title == "NetNewsWire")
+                #expect(info.serverInfo?.version == serverVersion)
+                try checkInfo(info)
+            }
+        }
+    }
+
+    @Test func `still serves 2025-11-25 clients through initialize`() async throws {
+        try await withFixture { _, db in
+            try await withConnectedClient(database: .success(db), mode: .handshake) { _, info in
+                #expect(!info.isStateless)
+                #expect(info.protocolVersion == Version.latestHandshake)
+                #expect(info.serverInfo?.name == "netnewswire-mcp")
+                #expect(info.serverInfo?.version == serverVersion)
+                try checkInfo(info)
             }
         }
     }
@@ -62,8 +83,9 @@ private func text(of result: CallTool.Result) -> String? {
     @Test func `lists every tool, all annotated read-only and closed-world`() async throws {
         try await withFixture { _, db in
             try await withConnectedClient(database: .success(db)) { client, _ in
-                let (tools, cursor) = try await client.listTools()
-                #expect(cursor == nil)
+                let listing = try await client.listTools()
+                let tools = listing.tools
+                #expect(listing.nextCursor == nil)
                 #expect(tools.map(\.name) == ToolHandlers.allTools.map(\.name))
                 #expect(tools.count == 7)
                 for tool in tools {
@@ -145,7 +167,7 @@ private func text(of result: CallTool.Result) -> String? {
     @Test func `startup failure still lists tools and explains Full Disk Access`() async throws {
         let failure: Result<NNWDatabase, any Error> = .failure(NNWError.accountsNotFound("/nowhere"))
         try await withConnectedClient(database: failure) { client, _ in
-            let (tools, _) = try await client.listTools()
+            let tools = try await client.listTools().tools
             #expect(tools.count == ToolHandlers.allTools.count)
             for tool in tools {
                 let result = try await call(client, tool.name)
@@ -214,7 +236,6 @@ enum SchemaCheck {
         case .null: "null"
         case .int: "integer"
         case .double: "number"
-        case .data: "data"
         }
     }
 }

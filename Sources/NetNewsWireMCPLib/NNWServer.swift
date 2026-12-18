@@ -28,16 +28,14 @@ public func startServer(database: Result<NNWDatabase, any Error>) async throws {
     try await server.start(transport: StdioTransport())
 
     log("NetNewsWire MCP server started")
-    await server.waitUntilCompleted()
+    try await server.waitUntilFinished()
 }
 
 /// Builds a server with all handlers registered but not yet started, so tests
 /// can drive it over an in-memory transport.
 func makeServer(database: Result<NNWDatabase, any Error>) async -> Server {
     let server = Server(
-        name: "netnewswire-mcp",
-        version: serverVersion,
-        title: "NetNewsWire",
+        info: Implementation(name: "netnewswire-mcp", version: serverVersion, title: "NetNewsWire"),
         instructions: serverInstructions,
         capabilities: .init(tools: .init(listChanged: false))
     )
@@ -45,11 +43,11 @@ func makeServer(database: Result<NNWDatabase, any Error>) async -> Server {
     // Register handlers BEFORE starting the transport. `server.start` spins up
     // the message-receive loop, so registering afterwards risks a client's
     // first `tools/list` / `tools/call` arriving before the handler exists.
-    await server.withMethodHandler(ListTools.self) { _ in
+    await server.setHandler(for: ListTools.self) { _, _ in
         ListTools.Result(tools: ToolHandlers.allTools)
     }
 
-    await server.withMethodHandler(CallTool.self) { params in
+    await server.setHandler(for: CallTool.self) { params, _ in
         switch database {
         case .success(let database):
             ToolHandlers.handleCall(

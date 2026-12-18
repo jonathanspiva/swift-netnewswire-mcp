@@ -7,7 +7,7 @@ extension ToolHandlers {
 
     /// Build a text content block using the current MCP SDK API.
     static func text(_ value: String) -> Tool.Content {
-        .text(text: value, annotations: nil, _meta: nil)
+        .text(value)
     }
 
     /// Bundle human-readable markdown with machine-readable structured output.
