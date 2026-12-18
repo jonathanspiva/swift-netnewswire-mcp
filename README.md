@@ -146,7 +146,7 @@ It auto-discovers all accounts and their databases on startup. Feed lists are pa
 
 ## Dependencies
 
-- [swift-sdk](https://github.com/modelcontextprotocol/swift-sdk) 0.12.1+ - MCP protocol implementation for Swift (supports spec 2025-11-25)
+- [swift-sdk](https://github.com/modelcontextprotocol/swift-sdk) 1.0+ - MCP protocol implementation for Swift (serves spec 2026-07-28 statelessly and 2025-11-25 via `initialize`)
 - [GRDB.swift](https://github.com/groue/GRDB.swift) 7.11+ - SQLite toolkit for Swift
 
 ## Notes

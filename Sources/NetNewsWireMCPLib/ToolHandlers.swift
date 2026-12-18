@@ -75,7 +75,7 @@ public enum ToolHandlers {
 
     private static func errorResult(_ message: String) -> CallTool.Result {
         CallTool.Result(
-            content: [.text(text: message, annotations: nil, _meta: nil)],
+            content: [.text(message)],
             isError: true
         )
     }

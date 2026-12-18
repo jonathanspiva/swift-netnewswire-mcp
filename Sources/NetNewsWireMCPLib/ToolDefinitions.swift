@@ -14,19 +14,18 @@ extension ToolHandlers {
 
     public static let listAccountsTool = Tool(
         name: "list_accounts",
-        title: "List Accounts",
         description: "List available NetNewsWire accounts (OnMyMac, iCloud, etc.)",
         inputSchema: .object([
             "type": .string("object"),
             "additionalProperties": .bool(false),
         ]),
+        title: "List Accounts",
         annotations: readOnly,
         outputSchema: OutputSchemas.accountList
     )
 
     public static let listFeedsTool = Tool(
         name: "list_feeds",
-        title: "List Feeds",
         description: "List subscribed feeds for an account (parsed from OPML). Returns feed title, folder, and URL.",
         inputSchema: .object([
             "type": .string("object"),
@@ -38,13 +37,13 @@ extension ToolHandlers {
             ]),
             "additionalProperties": .bool(false),
         ]),
+        title: "List Feeds",
         annotations: readOnly,
         outputSchema: OutputSchemas.feedList
     )
 
     public static let listStarredArticlesTool = Tool(
         name: "list_starred_articles",
-        title: "List Starred Articles",
         description: "List starred articles with article ID, title, feed, date, and URL. Supports optional feed filter and limit.",
         inputSchema: .object([
             "type": .string("object"),
@@ -64,13 +63,13 @@ extension ToolHandlers {
             ]),
             "additionalProperties": .bool(false),
         ]),
+        title: "List Starred Articles",
         annotations: readOnly,
         outputSchema: OutputSchemas.articleList
     )
 
     public static let listRecentArticlesTool = Tool(
         name: "list_recent_articles",
-        title: "List Recent Articles",
         description: "List recent articles with article ID, ordered by arrival date. Supports feed filter, limit, and starred-only filter.",
         inputSchema: .object([
             "type": .string("object"),
@@ -94,13 +93,13 @@ extension ToolHandlers {
             ]),
             "additionalProperties": .bool(false),
         ]),
+        title: "List Recent Articles",
         annotations: readOnly,
         outputSchema: OutputSchemas.articleList
     )
 
     public static let getArticleTool = Tool(
         name: "get_article",
-        title: "Get Article",
         description: "Get full article content (HTML/text, URL, authors, dates) by article ID",
         inputSchema: .object([
             "type": .string("object"),
@@ -126,13 +125,13 @@ extension ToolHandlers {
             "required": .array([.string("article_id")]),
             "additionalProperties": .bool(false),
         ]),
+        title: "Get Article",
         annotations: readOnly,
         outputSchema: OutputSchemas.articleDetail
     )
 
     public static let searchArticlesTool = Tool(
         name: "search_articles",
-        title: "Search Articles",
         description: "Full-text search across article titles and content using NNW's built-in search index",
         inputSchema: .object([
             "type": .string("object"),
@@ -153,13 +152,13 @@ extension ToolHandlers {
             "required": .array([.string("query")]),
             "additionalProperties": .bool(false),
         ]),
+        title: "Search Articles",
         annotations: readOnly,
         outputSchema: OutputSchemas.articleList
     )
 
     public static let getArticleCountTool = Tool(
         name: "get_article_count",
-        title: "Get Article Counts",
         description: "Get counts of total, starred, and unread articles for an account",
         inputSchema: .object([
             "type": .string("object"),
@@ -171,6 +170,7 @@ extension ToolHandlers {
             ]),
             "additionalProperties": .bool(false),
         ]),
+        title: "Get Article Counts",
         annotations: readOnly,
         outputSchema: OutputSchemas.counts
     )
