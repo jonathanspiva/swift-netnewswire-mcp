@@ -81,7 +81,7 @@ claude plugin marketplace add jonathanspiva/swift-netnewswire-mcp
 claude plugin install netnewswire@netnewswire-mcp
 ```
 
-No Swift toolchain is needed. On first launch the plugin downloads the universal
+No Swift toolchain is needed. On first launch the plugin downloads the arm64
 binary from the matching GitHub release, checks it against a SHA-256 pinned in
 [`plugin/launch.sh`](plugin/launch.sh), and caches it in the plugin's data
 directory (`~/.claude/plugins/data/`). Its tools appear as
