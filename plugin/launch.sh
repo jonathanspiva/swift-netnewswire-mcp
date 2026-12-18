@@ -11,10 +11,10 @@ set -eu
 
 # Keep VERSION in sync with `serverVersion` (a test enforces it). On release,
 # set SHA256 to the tarball's line in the release's SHA256SUMS.txt.
-VERSION="1.2.0"
-SHA256="64f4e8deb6cd084fce1392261d1dd6e743b257b6bf8271e5d1eb5fc6ad703ca5"
+VERSION="1.3.0"
+SHA256="7e5f4b5dfabafb6af1c894552bbdabf2676b297152acb597293cd10028345d67"
 REPO="jonathanspiva/swift-netnewswire-mcp"
-TARBALL="netnewswire-mcp-$VERSION-macos-universal.tar.gz"
+TARBALL="netnewswire-mcp-$VERSION-macos-arm64.tar.gz"
 
 if [ -n "${NETNEWSWIRE_MCP_BIN:-}" ]; then
     exec "$NETNEWSWIRE_MCP_BIN" "$@"

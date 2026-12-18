@@ -38,7 +38,7 @@ merges. Until then, a plugin update to the new version fails to download.
 2. Build the assets from that branch:
    - `./scripts/build-mcpb.sh`, then copy `.build/netnewswire-mcp.mcpb` to
      `netnewswire-mcp-X.Y.Z.mcpb`
-   - `tar -czf netnewswire-mcp-X.Y.Z-macos-universal.tar.gz netnewswire-mcp`
+   - `tar -czf netnewswire-mcp-X.Y.Z-macos-arm64.tar.gz netnewswire-mcp`
      (the binary at the archive root)
    - `shasum -a 256` both files into `SHA256SUMS.txt`
 3. Set `SHA256` in `plugin/launch.sh` to the tarball's hash. The binary doesn't

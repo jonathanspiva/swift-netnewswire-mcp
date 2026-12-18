@@ -1,7 +1,6 @@
 # TODO
 
 ## Now
-- [ ] Release v1.3.0 (SDK 1.0): publish the release first, then bump `serverVersion`, `mcpb/manifest.json`, `.claude-plugin/plugin.json` and the `plugin/launch.sh` pin (VERSION + SHA256) in one PR
 
 ## Later
 - [ ] Sign/notarize the `.mcpb` binary and publish it as a GitHub release asset
@@ -26,6 +25,7 @@
 ## Never
 
 ## Done
+- [x] v1.3.0 release: swift-sdk 1.0 (MCP spec 2026-07-28), macOS 27 minimum, GRDB 7.12.1; plugin pin bumped to the v1.3.0 tarball
 - [x] Raise the minimum to macOS 27 (`xcode-27` runner, Xcode 27 ships Swift 6.4, so CI no longer installs the swift.org toolchain); GRDB 7.12.1
 - [x] Adopt swift-sdk 1.0 (spec 2026-07-28 served statelessly, 2025-11-25 via `initialize`)
 - [x] v1.2.0 release: sync warning, orphan-safe counts, Claude Code plugin; plugin
