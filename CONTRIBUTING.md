@@ -4,7 +4,7 @@ Bug reports and pull requests are welcome.
 
 ## Development
 
-Requires Swift 6.4+ on macOS 26 or later.
+Requires Swift 6.4+ on macOS 27 or later.
 
 ```bash
 swift build
