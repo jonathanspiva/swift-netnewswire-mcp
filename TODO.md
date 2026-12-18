@@ -26,7 +26,7 @@
 ## Never
 
 ## Done
-- [x] Raise the minimum to macOS 27 (`macos-27` runner, Xcode 27 ships Swift 6.4, so CI no longer installs the swift.org toolchain); GRDB 7.12.1
+- [x] Raise the minimum to macOS 27 (`xcode-27` runner, Xcode 27 ships Swift 6.4, so CI no longer installs the swift.org toolchain); GRDB 7.12.1
 - [x] Adopt swift-sdk 1.0 (spec 2026-07-28 served statelessly, 2025-11-25 via `initialize`)
 - [x] v1.2.0 release: sync warning, orphan-safe counts, Claude Code plugin; plugin
       pin bumped to the v1.2.0 tarball

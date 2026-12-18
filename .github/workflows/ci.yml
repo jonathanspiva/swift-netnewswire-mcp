@@ -15,7 +15,8 @@ concurrency:
 
 jobs:
   build-and-test:
-    runs-on: macos-27
+    # xcode-27 is the hosted image with Swift 6.4 and macOS 27, the manifest floor.
+    runs-on: xcode-27
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
