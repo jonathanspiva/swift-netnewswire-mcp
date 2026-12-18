@@ -7,7 +7,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 STAGE="$ROOT/.build/mcpb"
 OUT="$ROOT/.build/netnewswire-mcp.mcpb"
 
-# Universal binary (Apple Silicon + Intel); both slices target macOS 26.
+# Universal binary (Apple Silicon + Intel); both slices target macOS 27.
 ARCHS="--arch arm64 --arch x86_64"
 swift build -c release --package-path "$ROOT" $ARCHS
 BIN="$(swift build -c release --package-path "$ROOT" $ARCHS --show-bin-path)/netnewswire-mcp"

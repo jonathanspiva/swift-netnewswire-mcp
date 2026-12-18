@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/jonathanspiva/swift-netnewswire-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/jonathanspiva/swift-netnewswire-mcp/actions/workflows/ci.yml)
 [![Swift 6.4](https://img.shields.io/badge/Swift-6.4-orange.svg)](https://swift.org)
-[![macOS 26+](https://img.shields.io/badge/macOS-26+-blue.svg)](https://developer.apple.com/macos/)
+[![macOS 27+](https://img.shields.io/badge/macOS-27+-blue.svg)](https://developer.apple.com/macos/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Built with Claude Code](https://img.shields.io/badge/Built%20with-Claude%20Code-cc785c)](https://claude.ai/code)
 
@@ -45,8 +45,8 @@ it to clients you trust with that data.
 
 ## Requirements
 
-- macOS 26+
-- Swift 6.4+ (Xcode 27, or the swift.org 6.4 toolchain on macOS 26)
+- macOS 27+
+- Swift 6.4+ (Xcode 27)
 - NetNewsWire (Mac App Store or direct download); tested against 7.1.4 (schema unchanged since 7.1.1)
 
 ## Build

@@ -16,14 +16,14 @@ let swiftSettings: [SwiftSetting] = [
 let package = Package(
     name: "netnewswire-mcp",
     platforms: [
-        .macOS(.v26),
+        .macOS(.v27),
     ],
     products: [
         .executable(name: "netnewswire-mcp", targets: ["netnewswire-mcp"]),
     ],
     dependencies: [
         .package(url: "https://github.com/modelcontextprotocol/swift-sdk", from: "1.0.0"),
-        .package(url: "https://github.com/groue/GRDB.swift", from: "7.11.0"),
+        .package(url: "https://github.com/groue/GRDB.swift", from: "7.12.1"),
     ],
     targets: [
         .target(
